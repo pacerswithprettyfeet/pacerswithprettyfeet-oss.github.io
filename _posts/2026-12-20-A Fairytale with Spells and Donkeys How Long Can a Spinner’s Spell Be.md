@@ -1,8 +1,12 @@
 ---
 layout: post
 title: "A Fairytale with Spells and Donkeys: How Long Can a Spinner’s Spell Be?"
+comments: true
+author: "Arnav Jain, Atharv Tambade and Aadityan Ganesh"
+date: 2026-12-20
+categories: descriptive test cricket
+tags: []
 ---
-
 I watch a Bumrah spell by counting overs. Four overs, five at most. You cross off balls one after another, then heave a sigh: two overs gone, and he’s only taken one wicket. A Neil Wagner spell sits at the other extreme. If Bumrah likes to hit it and quit it, Wagner isn’t finished even after an entire session. Ten-over marathons that bring the game to a grinding halt. (Despite this deeply unsexy reputation, Wagner strikes at a similar rate to McGrath and Anderson—and the latter two are supposed to be much more exciting!)
 
 In this piece, we look at how bowlers work their way through a spell—do they need a couple of overs to get into their rhythm, which ones find their groove particularly well in extended spells, do their wickets come in clusters or one at a time, and do they prefer bowling to fresh legs or to a settled batter who’s been batting all afternoon? And then there are captains who like riding their bowlers into the ground (think Jofra Archer in the 2019 Ashes; the captain’s identity has been withheld to protect his reputation) and captains who baby-over their bowlers the first chance they get. In fact, Sid Monga pointed out on Rock and Roll It that Shubman Gill is much closer to the latter than the former, and that is what got this piece going in the first place.
