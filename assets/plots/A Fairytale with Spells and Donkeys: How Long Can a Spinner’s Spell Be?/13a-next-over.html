@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What happens in the over after a maiden?</title>
+<title>Strike Rate After a Maiden</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
 figure { width: 100%; max-width: 960px; margin: 0 auto; padding: 6px 8px; }
+.chart-title { margin: 8px 4px 10px; font-size: clamp(17px, 3vw, 24px); line-height: 1.2; text-align: center; font-weight: 700; }
 figcaption { padding: 5px 6px 0 42px; color: #61707d; font-size: 11px; line-height: 1.4; }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 5px 0 8px; }
 button { border: 1px solid #d9e0e5; background: #fff; color: #344654; padding: 4px 8px; cursor: pointer; font: 11px Arial, sans-serif; border-radius: 4px; }
@@ -23,13 +24,14 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 </style>
 </head>
 <body>
-<figure>
+<figure aria-labelledby="chart-title">
+<h1 id="chart-title" class="chart-title">Strike Rate After a Maiden</h1>
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption><strong>What happens in the over after a maiden?</strong> · India. The trigger over was wicketless. This compares the next over from the same bowler when he was kept on.</figcaption>
+<figcaption>India. The trigger over was wicketless. This compares the next over from the same bowler when he was kept on.</figcaption>
 </figure>
-<script id="figure-data" type="application/json">{"title": "What happens in the over after a maiden?", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": true, "horizontal": false, "xCategories": ["All qualifying spinners", "Ashwin", "Jadeja"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 75], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "After conceding runs", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 56.68226600985221, "label": 56.7, "detail": ["46026 balls · 812 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 47.39613526570049, "label": 47.4, "detail": ["9811 balls · 207 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 47.32432432432432, "label": 47.3, "detail": ["7004 balls · 148 wickets"], "heading": "Jadeja"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}, {"label": "After a maiden", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 59.46236559139785, "label": 59.5, "detail": ["11060 balls · 186 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 43.18032786885246, "label": 43.2, "detail": ["2634 balls · 61 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 60.270270270270274, "label": 60.3, "detail": ["2230 balls · 37 wickets"], "heading": "Jadeja"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}]}]}]}</script>
+<script id="figure-data" type="application/json">{"title": "Strike Rate After a Maiden", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": true, "horizontal": false, "xCategories": ["All qualifying spinners", "Ashwin", "Jadeja"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 75], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "After conceding runs", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 56.68226600985221, "label": 56.7, "detail": ["46026 balls · 812 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 47.39613526570049, "label": 47.4, "detail": ["9811 balls · 207 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 47.32432432432432, "label": 47.3, "detail": ["7004 balls · 148 wickets"], "heading": "Jadeja"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}, {"label": "After a maiden", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 59.46236559139785, "label": 59.5, "detail": ["11060 balls · 186 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 43.18032786885246, "label": 43.2, "detail": ["2634 balls · 61 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 60.270270270270274, "label": 60.3, "detail": ["2230 balls · 37 wickets"], "heading": "Jadeja"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}]}]}]}</script>
 <script>
 const figure = JSON.parse(document.getElementById('figure-data').textContent);
 const controls = document.querySelector('.controls');

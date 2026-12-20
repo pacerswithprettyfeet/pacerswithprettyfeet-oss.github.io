@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Removal rates after late maidens by false shots</title>
+<title>Removal Rates After False Shots</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
 figure { width: 100%; max-width: 960px; margin: 0 auto; padding: 6px 8px; }
+.chart-title { margin: 8px 4px 10px; font-size: clamp(17px, 3vw, 24px); line-height: 1.2; text-align: center; font-weight: 700; }
 figcaption { padding: 5px 6px 0 42px; color: #61707d; font-size: 11px; line-height: 1.4; }
 .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 5px 0 8px; }
 button { border: 1px solid #d9e0e5; background: #fff; color: #344654; padding: 4px 8px; cursor: pointer; font: 11px Arial, sans-serif; border-radius: 4px; }
@@ -23,13 +24,14 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 </style>
 </head>
 <body>
-<figure>
+<figure aria-labelledby="chart-title">
+<h1 id="chart-title" class="chart-title">Removal Rates After False Shots</h1>
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption><strong>Removal rates after late maidens by false shots</strong> · Wicketless maidens from over seven onward in India. Uses the two percentages given in the revised draft.</figcaption>
+<figcaption>Wicketless maidens from over seven onward in India. Uses the two percentages given in the revised draft.</figcaption>
 </figure>
-<script id="figure-data" type="application/json">{"title": "Removal rates after late maidens by false shots", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": false, "horizontal": false, "xCategories": ["No false shots", "Two or more false shots"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 22], "ticksuffix": "%", "title": {"text": "Taken off (%)"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "Removal rate", "type": "bar", "data": [{"x": "No false shots", "y": 17, "label": "17%", "detail": [], "heading": "No false shots"}, {"x": "Two or more false shots", "y": 4, "label": "4%", "detail": [], "heading": "Two or more false shots"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
+<script id="figure-data" type="application/json">{"title": "Removal Rates After False Shots", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": false, "horizontal": false, "xCategories": ["No false shots", "Two or more false shots"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 22], "ticksuffix": "%", "title": {"text": "Taken off (%)"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "Removal rate", "type": "bar", "data": [{"x": "No false shots", "y": 17, "label": "17%", "detail": [], "heading": "No false shots"}, {"x": "Two or more false shots", "y": 4, "label": "4%", "detail": [], "heading": "Two or more false shots"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
 <script>
 const figure = JSON.parse(document.getElementById('figure-data').textContent);
 const controls = document.querySelector('.controls');
