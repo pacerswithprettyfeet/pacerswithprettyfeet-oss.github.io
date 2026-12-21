@@ -17,6 +17,10 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 .panels { display: grid; grid-template-columns: repeat(var(--panels), minmax(0, 1fr)); }
 .chart-wrap { position: relative; height: 490px; min-width: 0; }
 .dual .chart-wrap { height: 345px; }
+@media (max-width: 640px) {
+  .panels.dual { grid-template-columns: 1fr; }
+  button { min-height: 36px; }
+}
 @media (max-width: 480px) {
   figure { padding: 4px; } figcaption { padding-left: 8px; }
   .chart-wrap { height: 440px; }
@@ -52,7 +56,7 @@ function axis(spec, categories, isValueAxis, usePercent) {
   if (categories.length) options.labels = categories;
   if (!categories.length && spec.range) [options.min, options.max] = spec.range;
   if (spec.dtick === 1) options.ticks.stepSize = 1;
-  if (usePercent) options.ticks.callback = value => format.format(value) + '%';
+  if (usePercent) options.ticks.callback = value => value > 100 ? '' : format.format(value) + '%';
   return options;
 }
 
@@ -73,7 +77,7 @@ const annotations = {
         const horizontal = chart.options.indexAxis === 'y';
         ctx.textAlign = horizontal ? 'left' : 'center';
         const startX = element.x + (horizontal ? 4 : 0);
-        const lines = point.label.split('<br>');
+        const lines = String(point.label).split('<br>');
         const startY = element.y + (horizontal ? 3 : -7 - (lines.length - 1) * 11);
         lines.forEach((line, i) => ctx.fillText(line, startX, startY + i * 11));
       });
@@ -140,6 +144,26 @@ function render(viewIndex) {
       }
     }));
   });
+  document.querySelector('.values')?.remove();
+  const details = document.createElement('details');
+  details.className = 'values';
+  details.innerHTML = '<summary style="cursor:pointer;padding:8px">View chart values</summary>';
+  const list = document.createElement('div');
+  list.style.cssText = 'max-height:240px;overflow:auto;font-size:14px;line-height:1.5';
+  list.tabIndex = 0;
+  for (const panel of view.panels) for (const series of panel.datasets) {
+    const heading = document.createElement('strong');
+    heading.textContent = [panel.title,series.label,panel.xAxis.title?.text,panel.yAxis.title?.text].filter(Boolean).join(' · ');
+    list.append(heading);
+    for (const p of series.data) {
+      if (!p) continue;
+      const row = document.createElement('div');
+      row.textContent = [p.x + (panel.xAxis.ticksuffix || ''),p.y + (panel.yAxis.ticksuffix || ''),p.detail].filter(Boolean).join(' · ');
+      list.append(row);
+    }
+  }
+  details.append(list);
+  panelRoot.parentElement.append(details);
   document.body.dataset.renderedView = String(viewIndex);
 }
 
