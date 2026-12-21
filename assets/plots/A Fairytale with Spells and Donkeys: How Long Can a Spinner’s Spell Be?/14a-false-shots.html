@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Removal Rates After False Shots</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./chart.umd.min.js"></script>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
@@ -33,7 +33,7 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption>Wicketless maidens from over seven onward in India. Uses the two percentages given in the revised draft.</figcaption>
+<figcaption>Wicketless maidens from over seven onward in India.</figcaption>
 </figure>
 <script id="figure-data" type="application/json">{"title": "Removal Rates After False Shots", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": false, "horizontal": false, "xCategories": ["No false shots", "Two or more false shots"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 22], "ticksuffix": "%", "title": {"text": "Taken off (%)"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "Removal rate", "type": "bar", "data": [{"x": "No false shots", "y": 17, "label": "17%", "detail": [], "heading": "No false shots"}, {"x": "Two or more false shots", "y": 4, "label": "4%", "detail": [], "heading": "Two or more false shots"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
 <script>
@@ -71,7 +71,7 @@ const annotations = {
       if (!chart.isDatasetVisible(index)) return;
       chart.getDatasetMeta(index).data.forEach((element, pointIndex) => {
         const point = dataset.data[pointIndex];
-        if (!point.label || point.x === null || point.y === null) return;
+        if (point.label == null || point.x === null || point.y === null) return;
         if (element.x < chartArea.left || element.x > chartArea.right ||
             element.y < chartArea.top || element.y > chartArea.bottom) return;
         const horizontal = chart.options.indexAxis === 'y';

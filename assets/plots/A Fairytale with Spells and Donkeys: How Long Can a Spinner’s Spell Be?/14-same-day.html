@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>First vs Later Spells on the Same Day</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./chart.umd.min.js"></script>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
@@ -33,7 +33,7 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption>India, against batting positions 1–7. Restricting the first-spell baseline to days with at least three spells reverses the comparison. Values are quoted from the draft.</figcaption>
+<figcaption>India, against batting positions 1–7. Restricting the first-spell baseline to days with at least three spells reverses the comparison.</figcaption>
 </figure>
 <script id="figure-data" type="application/json">{"title": "First vs Later Spells on the Same Day", "views": [{"label": "", "panels": [{"type": "bar", "title": "Ashwin", "legend": true, "horizontal": false, "xCategories": ["All days", "Days with 3+ spells"], "yCategories": [], "xAxis": {"anchor": "y", "domain": [0.0, 0.45], "gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"anchor": "x", "domain": [0.0, 1.0], "range": [0, 85], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "First spell", "type": "bar", "data": [{"x": "All days", "y": 54.2, "label": "54.2", "detail": [], "heading": "All days"}, {"x": "Days with 3+ spells", "y": 65.6, "label": "65.6", "detail": [], "heading": "Days with 3+ spells"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}, {"label": "Third spell onward", "type": "bar", "data": [{"x": "All days", "y": 61.5, "label": "61.5", "detail": [], "heading": "All days"}, {"x": "Days with 3+ spells", "y": 61.5, "label": "61.5", "detail": [], "heading": "Days with 3+ spells"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}, {"type": "bar", "title": "Jadeja", "legend": false, "horizontal": false, "xCategories": ["All days", "Days with 3+ spells"], "yCategories": [], "xAxis": {"anchor": "y2", "domain": [0.55, 1.0], "gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"anchor": "x2", "domain": [0.0, 1.0], "matches": "y", "showticklabels": false, "range": [0, 85], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true, "ticksuffix": null}, "numericPair": false, "datasets": [{"label": "First spell", "type": "bar", "data": [{"x": "All days", "y": 59.1, "label": "59.1", "detail": [], "heading": "All days"}, {"x": "Days with 3+ spells", "y": 71.8, "label": "71.8", "detail": [], "heading": "Days with 3+ spells"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}, {"label": "Third spell onward", "type": "bar", "data": [{"x": "All days", "y": 68.3, "label": "68.3", "detail": [], "heading": "All days"}, {"x": "Days with 3+ spells", "y": 68.3, "label": "68.3", "detail": [], "heading": "Days with 3+ spells"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
 <script>
@@ -71,7 +71,7 @@ const annotations = {
       if (!chart.isDatasetVisible(index)) return;
       chart.getDatasetMeta(index).data.forEach((element, pointIndex) => {
         const point = dataset.data[pointIndex];
-        if (!point.label || point.x === null || point.y === null) return;
+        if (point.label == null || point.x === null || point.y === null) return;
         if (element.x < chartArea.left || element.x > chartArea.right ||
             element.y < chartArea.top || element.y > chartArea.bottom) return;
         const horizontal = chart.options.indexAxis === 'y';

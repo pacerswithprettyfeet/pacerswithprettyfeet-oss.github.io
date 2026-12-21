@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strike Rate by Wicket Stage</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./chart.umd.min.js"></script>
 <style>
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; color: #17212b; font-family: Arial, Helvetica, sans-serif; }
@@ -71,7 +71,7 @@ const annotations = {
       if (!chart.isDatasetVisible(index)) return;
       chart.getDatasetMeta(index).data.forEach((element, pointIndex) => {
         const point = dataset.data[pointIndex];
-        if (!point.label || point.x === null || point.y === null) return;
+        if (point.label == null || point.x === null || point.y === null) return;
         if (element.x < chartArea.left || element.x > chartArea.right ||
             element.y < chartArea.top || element.y > chartArea.bottom) return;
         const horizontal = chart.options.indexAxis === 'y';
