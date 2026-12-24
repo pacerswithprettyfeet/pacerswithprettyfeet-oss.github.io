@@ -144,26 +144,6 @@ function render(viewIndex) {
       }
     }));
   });
-  document.querySelector('.values')?.remove();
-  const details = document.createElement('details');
-  details.className = 'values';
-  details.innerHTML = '<summary style="cursor:pointer;padding:8px">View chart values</summary>';
-  const list = document.createElement('div');
-  list.style.cssText = 'max-height:240px;overflow:auto;font-size:14px;line-height:1.5';
-  list.tabIndex = 0;
-  for (const panel of view.panels) for (const series of panel.datasets) {
-    const heading = document.createElement('strong');
-    heading.textContent = [panel.title,series.label,panel.xAxis.title?.text,panel.yAxis.title?.text].filter(Boolean).join(' · ');
-    list.append(heading);
-    for (const p of series.data) {
-      if (!p) continue;
-      const row = document.createElement('div');
-      row.textContent = [p.x + (panel.xAxis.ticksuffix || ''),p.y + (panel.yAxis.ticksuffix || ''),p.detail].filter(Boolean).join(' · ');
-      list.append(row);
-    }
-  }
-  details.append(list);
-  panelRoot.parentElement.append(details);
   document.body.dataset.renderedView = String(viewIndex);
 }
 

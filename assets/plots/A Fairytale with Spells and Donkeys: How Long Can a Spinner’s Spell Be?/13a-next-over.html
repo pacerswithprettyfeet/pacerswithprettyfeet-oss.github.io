@@ -33,9 +33,9 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption>India. The trigger over was wicketless. This compares the next over from the same bowler when he was kept on.</figcaption>
+<figcaption>Strike rate in the over immediately following a maiden vs strike rate immediately after conceding runs.</figcaption>
 </figure>
-<script id="figure-data" type="application/json">{"title": "Strike Rate After a Maiden", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": true, "horizontal": false, "xCategories": ["All qualifying spinners", "Ashwin", "Jadeja"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 75], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "After conceding runs", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 56.68226600985221, "label": 56.7, "detail": ["46026 balls · 812 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 47.39613526570049, "label": 47.4, "detail": ["9811 balls · 207 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 47.32432432432432, "label": 47.3, "detail": ["7004 balls · 148 wickets"], "heading": "Jadeja"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}, {"label": "After a maiden", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 59.46236559139785, "label": 59.5, "detail": ["11060 balls · 186 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 43.18032786885246, "label": 43.2, "detail": ["2634 balls · 61 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 60.270270270270274, "label": 60.3, "detail": ["2230 balls · 37 wickets"], "heading": "Jadeja"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}]}]}]}</script>
+<script id="figure-data" type="application/json">{"title": "Strike Rate After a Maiden", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": true, "horizontal": false, "xCategories": ["All qualifying spinners", "Ashwin", "Jadeja"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 75], "title": {"text": "Balls per wicket"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "After conceding runs", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 56.68226600985221, "label": 56.7, "detail": ["46026 balls \u00b7 812 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 47.39613526570049, "label": 47.4, "detail": ["9811 balls \u00b7 207 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 47.32432432432432, "label": 47.3, "detail": ["7004 balls \u00b7 148 wickets"], "heading": "Jadeja"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}, {"label": "After a maiden", "type": "bar", "data": [{"x": "All qualifying spinners", "y": 59.46236559139785, "label": 59.5, "detail": ["11060 balls \u00b7 186 wickets"], "heading": "All qualifying spinners"}, {"x": "Ashwin", "y": 43.18032786885246, "label": 43.2, "detail": ["2634 balls \u00b7 61 wickets"], "heading": "Ashwin"}, {"x": "Jadeja", "y": 60.270270270270274, "label": 60.3, "detail": ["2230 balls \u00b7 37 wickets"], "heading": "Jadeja"}], "backgroundColor": "#be552e", "borderColor": "#be552e", "includeInTooltip": true}]}]}]}</script>
 <script>
 const figure = JSON.parse(document.getElementById('figure-data').textContent);
 const controls = document.querySelector('.controls');
@@ -144,26 +144,6 @@ function render(viewIndex) {
       }
     }));
   });
-  document.querySelector('.values')?.remove();
-  const details = document.createElement('details');
-  details.className = 'values';
-  details.innerHTML = '<summary style="cursor:pointer;padding:8px">View chart values</summary>';
-  const list = document.createElement('div');
-  list.style.cssText = 'max-height:240px;overflow:auto;font-size:14px;line-height:1.5';
-  list.tabIndex = 0;
-  for (const panel of view.panels) for (const series of panel.datasets) {
-    const heading = document.createElement('strong');
-    heading.textContent = [panel.title,series.label,panel.xAxis.title?.text,panel.yAxis.title?.text].filter(Boolean).join(' · ');
-    list.append(heading);
-    for (const p of series.data) {
-      if (!p) continue;
-      const row = document.createElement('div');
-      row.textContent = [p.x + (panel.xAxis.ticksuffix || ''),p.y + (panel.yAxis.ticksuffix || ''),p.detail].filter(Boolean).join(' · ');
-      list.append(row);
-    }
-  }
-  details.append(list);
-  panelRoot.parentElement.append(details);
   document.body.dataset.renderedView = String(viewIndex);
 }
 
