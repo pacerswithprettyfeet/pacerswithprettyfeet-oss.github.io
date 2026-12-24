@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Removal Rates After False Shots</title>
+<title>How Often Did Captains Take a Spinner Off After a Maiden, by Batter Control Percentage?</title>
 <script src="./chart.umd.min.js"></script>
 <style>
 * { box-sizing: border-box; }
@@ -29,13 +29,13 @@ button[aria-pressed=true] { background: #eef3f6; border-color: #8a98a4; color: #
 </head>
 <body>
 <figure aria-labelledby="chart-title">
-<h1 id="chart-title" class="chart-title">Removal Rates After False Shots</h1>
+<h1 id="chart-title" class="chart-title">How Often Did Captains Take a Spinner Off After a Maiden, by Batter Control Percentage?</h1>
 <div class="controls" aria-label="Chart view"></div>
 <div class="panels"></div>
 <div role="status"></div>
-<figcaption>Wicketless maidens from over seven onward in India.</figcaption>
+<figcaption>In Tests in India, from the seventh over of a spinner’s spell onwards, captains took him off after 17% of wicketless maidens when the batters were in complete control, compared with just 4% when he drew two or more false shots. Maidens with one false shot are excluded.</figcaption>
 </figure>
-<script id="figure-data" type="application/json">{"title": "Removal Rates After False Shots", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": false, "horizontal": false, "xCategories": ["No false shots", "Two or more false shots"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 22], "ticksuffix": "%", "title": {"text": "Taken off (%)"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "Removal rate", "type": "bar", "data": [{"x": "No false shots", "y": 17, "label": "17%", "detail": [], "heading": "No false shots"}, {"x": "Two or more false shots", "y": 4, "label": "4%", "detail": [], "heading": "Two or more false shots"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
+<script id="figure-data" type="application/json">{"title": "How Often Did Captains Take a Spinner Off After a Maiden, by Batter Control Percentage?", "views": [{"label": "", "panels": [{"type": "bar", "title": "", "legend": false, "horizontal": false, "xCategories": ["No false shots", "Two or more false shots"], "yCategories": [], "xAxis": {"gridcolor": "#e7e3d9", "automargin": true}, "yAxis": {"range": [0, 22], "ticksuffix": "%", "title": {"text": "Taken off (%)"}, "gridcolor": "#e7e3d9", "automargin": true}, "numericPair": false, "datasets": [{"label": "Removal rate", "type": "bar", "data": [{"x": "No false shots", "y": 17, "label": "17%", "detail": [], "heading": "No false shots"}, {"x": "Two or more false shots", "y": 4, "label": "4%", "detail": [], "heading": "Two or more false shots"}], "backgroundColor": "#187c75", "borderColor": "#187c75", "includeInTooltip": true}]}]}]}</script>
 <script>
 const figure = JSON.parse(document.getElementById('figure-data').textContent);
 const controls = document.querySelector('.controls');
